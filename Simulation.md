@@ -34,7 +34,7 @@ The robot configuration is described in the `description` directory using multip
 
 The robot description is fully parameterised, and all parameters are located in `robot.urdf.xacro`.
 
-## Controllers
+### Controllers
 
 The controllers for ROS2 control are specified in the configuration file `controllers.yaml` located in the `config` directory.
 
@@ -44,23 +44,12 @@ The Gazebo world files are provided in the `worlds` directory in SDF format. You
 
 ## Launch File
 
-All parts of the simulation package are tied together in the launch files located in the `launch` directory.
+All parts of the simulation package are tied together in the launch files located in the `launch` directory. The launch file contains the following critical entries:
 
-## Dependencies
+* [**Robot state publisher**](https://index.ros.org/p/robot_state_publisher/): Publishes the robot urdf description to the `robot_description` topic. This is needed for the spawner to later spawn the robot into the gazebo world.
+* [**Gazebo**](https://index.ros.org/p/ros_gz_sim/github-gazebosim-ros_gz/): Starts up Gazebo fortress and load the desired world.
+* [**Spawner**](https://index.ros.org/p/ros_gz_sim/github-gazebosim-ros_gz/): Spawns a robot from a `robot_description` topic into the gazebo world.
+* [**Bridge**](https://github.com/gazebosim/ros_gz/blob/ros2/ros_gz_bridge/README.md): Bridges the desired internal Gazebo topics to ROS2 topics.
+* [**Controller spawner**](https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html): Creates the controller nodes for ROS2 Control manager.
 
-The following packages and tools are required in addition to ROS2 Humble:
-
-- **Gazebo Fortress (Ignition)**: Provided as a package and can be installed with:
-  ```bash
-  sudo apt-get install ros-humble-ros-gz
-  ```
-- **Xacro**: Provided as a package and can be installed with:
-  ```bash
-  sudo apt-get install ros-humble-xacro
-  ```
-- **ROS2 Control**: Provided as a package and can be installed with:
-  ```bash
-  sudo apt-get install ros-humble-ign-ros2-control
-  sudo apt-get install ros-humble-ros2-control
-  sudo apt-get install ros-humble-ros2-controllers
-  ```
+All of these individual pieces play an important role in creating a functional simulation with ROS2 and Gazebo. 
