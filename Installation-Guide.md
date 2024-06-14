@@ -4,12 +4,11 @@ This guide provides step-by-step instructions for manually installing ROS2 Humbl
 
 The installation process is divided into two main sections:
 
-* Install ROS2 Humble: This section covers setting up the required locale, adding the necessary repositories, installing the ROS2 packages, and configuring the environment.
-* Install Gazebo Fortress: This section explains how to install the default pairing of Gazebo Fortress with ROS2 Humble, along with additional tools to enhance your simulation and control capabilities.
+* [Install ROS2 Humble](https://docs.ros.org/en/humble/Installation.html): This section covers setting up the required locale, adding the necessary repositories, installing the ROS2 packages, and configuring the environment.
+* [Install Gazebo Fortress](https://gazebosim.org/docs/garden/ros_installation): This section explains how to install the default pairing of Gazebo Fortress with ROS2 Humble, along with additional tools to enhance your simulation and control capabilities.
 
 ## Install ROS2 Humble
 ROS2 Humble can be installed from the precompiled debian packages available for Ubuntu Jammy (22.04).
-
 ### Set locale
 ROS2 requires a locale that supports `UTF-8`. Check if the current locale supports `UTF-8`. 
 ```bash
@@ -107,5 +106,27 @@ To get the most out of Gazebo, a few additional tools are recommended.
   sudo apt install ros-humble-ros2-control
   sudo apt install ros-humble-ros2-controllers
   ```
+
+# Installation Guide (Docker)
+As an alternative to manually installing ROS2 Humble and Gazebo Fortress, you can use a Docker container to set up your development environment. This approach simplifies the setup process and ensures a consistent environment. This guide will walk you through the steps to use a Dockerfile in Visual Studio Code (VS Code) with the Dev Containers extension.
+
+## Prerequisites
+Before you begin, ensure you have the following installed on your system:
+
+* [Docker](https://docs.docker.com/get-docker/)
+* [Visual Studio Code (VS Code)](https://code.visualstudio.com/)
+* [Dev Containers extension for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+
+## Installation Instructions
+Download the `.devcontainer` directory, which contains the `Dockerfile` and `devcontainer.json` file. This directory should be placed at the root of your project.
+
+'''
+.devcontainer/
+├── devcontainer.json
+└── Dockerfile
+'''
+Next open up the project in VS Code and build the devcontainer environment by opening the Command Palette in VS Code (**'Ctrl+Shift+P'**) and running `Rebuild and Reopen in Container`. This process might take a few minutes the first time.
+
+
 
 
