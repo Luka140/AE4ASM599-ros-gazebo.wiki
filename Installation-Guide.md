@@ -9,7 +9,8 @@ The installation process is divided into two main sections:
 
 ## Install ROS2 Humble
 ROS2 Humble can be installed from the precompiled debian packages available for Ubuntu Jammy (22.04).
-### Set locale
+
+### Set Locale
 ROS2 requires a locale that supports `UTF-8`. Check if the current locale supports `UTF-8`. 
 ```bash
 locale | grep UTF-8
@@ -44,7 +45,7 @@ Add the repository to your source list
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu $(. /etc/os-release && echo $UBUNTU_CODENAME) main" | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
 ```
 
-### Install ROS2 packages
+### Install ROS2 Packages
 Update your apt repository caches
 ```bash
 sudo apt update
@@ -80,7 +81,7 @@ Add this line to your bashrc file to automatically source the ROS2 setup script 
 ## Install Gazebo Fortress
 The recommended pairing for ROS with gazebo is to use ROS2 Humble and Gazebo Fortress. Since this is the default pairing it is very easy to install Gazebo Fortress to work together with ROS2 Humble.
 
-### Install the default Gazebo and ROS pairing
+### Install Default Gazebo and ROS Pairing
 Update your apt repository caches
 ```bash
 sudo apt update
@@ -93,7 +94,7 @@ The following command will install the correct version of Gazebo and `ros_gz` fo
 sudo apt-get install ros-humble-ros-gz
 ```
 
-### Install additional tools
+### Install Additional Tools
 To get the most out of Gazebo, a few additional tools are recommended.
 
 * **Xacro:** [Xacro](http://wiki.ros.org/xacro) (XML macro) is a tool which allows for more features in urdf configuration files. This is very usefull to describe a robot.
