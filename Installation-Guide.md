@@ -118,7 +118,7 @@ Before you begin, ensure you have the following installed on your system:
 * [Dev Containers extension for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
 
 ## Installation Instructions
-Download the [`.devcontainer` directory](../tree/main/.devcontainer), which contains the `Dockerfile` and `devcontainer.json` file. This directory should be placed at the root of your project.
+Download the [`.devcontainer`](../tree/main/.devcontainer) directory, which contains the `Dockerfile` and `devcontainer.json` file. This directory should be placed at the root of your project.
 
 '''
 .devcontainer/
