@@ -44,7 +44,7 @@ The Gazebo world files are provided in the `worlds` directory in SDF format. You
 
 ## Launch File
 
-All parts of the simulation package are tied together in the launch files located in the `launch` directory. The launch file contains the following critical entries:
+All parts of the simulation package are tied together in the launch files located in the [`launch`](../tree/navigation/src/simulation/launch) directory. The launch file contains the following critical entries:
 
 * [**Robot state publisher**](https://index.ros.org/p/robot_state_publisher/): Publishes the robot urdf description to the `robot_description` topic. This is needed for the spawner to later spawn the robot into the gazebo world.
 * [**Gazebo**](https://index.ros.org/p/ros_gz_sim/github-gazebosim-ros_gz/): Starts up Gazebo fortress and load the desired world.
@@ -52,4 +52,4 @@ All parts of the simulation package are tied together in the launch files locate
 * [**Bridge**](https://github.com/gazebosim/ros_gz/blob/ros2/ros_gz_bridge/README.md): Bridges the desired internal Gazebo topics to ROS2 topics.
 * [**Controller spawner**](https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html): Creates the controller nodes for ROS2 Control manager.
 
-All of these individual pieces play an important role in creating a functional simulation with ROS2 and Gazebo. 
+All of these individual pieces play an important role in creating a functional simulation with ROS2 and Gazebo.
