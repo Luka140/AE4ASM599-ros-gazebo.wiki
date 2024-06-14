@@ -25,7 +25,7 @@ The structure of the `simulation` package is as follows:
 
 The robot configuration is described in the `description` directory using multiple [URDF files](https://ocw.tudelft.nl/course-lectures/2-2-1-introduction-to-urdf/) (Unified Robot Description Format) with xacro for parameterisation. 
 
-### Main Files
+### Xacro Files
 
 - **robot.urdf.xacro**: The main file that includes all other xacro files and parameters.
 - **robot_core.xacro**: Describes the links and joints making up the robot, defining its physical layout.
