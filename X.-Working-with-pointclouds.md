@@ -1,5 +1,3 @@
-WORK IN PROGRESS 
-
 ## Pointcloud data loading
 Point clouds are often stored in NumPy arrays. For a cloud of two points, this is stored as
 ```
