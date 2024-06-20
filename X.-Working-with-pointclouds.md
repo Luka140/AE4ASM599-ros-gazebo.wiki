@@ -1,14 +1,14 @@
 ## Pointcloud data loading
-Point clouds are often stored in NumPy arrays. For a cloud of two points, this is stored as
+Point clouds are often represented as NumPy arrays. For a cloud of two points, this is stored as
 ```
 [[x1, y1, z1],
  [x2, y2, z2]]
 ```
-However, PointCloud2 messages include the data in a one-dimensional byte array. This can be obtained from a NumPy (N,D) array by using:
+However, PointCloud2 messages store the data in a one-dimensional byte array. The data from the NumPy (N,D) array can be converted to bytes and stored in the pointcloud message by using:
 ```
 pointcloud.data = pointcloud_array.flatten().tobytes()
 ```
-To retrieve the (N,D) array from a message use
+To retrieve the (N,D) array again from a message use:
 ```
 pointcloud_array = np.frombuffer(pointcloud.data, dtype=np.float32).reshape(N, D)
 ```
