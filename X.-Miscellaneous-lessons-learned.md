@@ -1,5 +1,5 @@
 ## Bridging
-Gazebo publishes data from sensors and other sources to topics, similarly to ROS. However, they do not normally communicate with each other. To 'bridge' a topic from ROS to Gazebo or the other way around, [Ros Gazebo bridge](https://github.com/gazebosim/ros_gz/tree/ros2/ros_gz_bridge) can be used. This is a node that can be launched from the commandline, or added to a Python launch file in the following manner:
+Gazebo publishes data from sensors and other sources to topics, similarly to ROS. However, they do not normally communicate with each other. To 'bridge' a topic from ROS to Gazebo or the other way around, [Ros Gazebo bridge](https://github.com/gazebosim/ros_gz/tree/ros2/ros_gz_bridge) can be used. This is a node that can be launched from the command line, or added to a Python launch file in the following manner:
 ```
 bridge = Node(package='ros_gz_bridge', 
               executable='parameter_bridge', 
@@ -17,6 +17,10 @@ ros2 param set /rviz use_sim_time true
 ```
 
 ## Quaternions and rotation matrices
+ROS2 messages specify rotations in terms of quaternions, not Euler angles. There are various libraries that include functions to convert between the two, however, there is <u>no universal convention</u> for the specification. Some specify quaternions in (x,y,z,w) while others use (w,x,y,z), often without stating which is used. This can easily lead to mistakes. 
+
+...rotation matrix issues....
 
 
 ## Camera coordinate frame 
+When working with cameras and computer vision, the coordinate from used is typically a different convention than the ROS2 conventions. If coordinates are obtained from a stereo camera reconstruction, typically a coordinate system will be used where the X direction is to the right, and Z is in the depth direction. The ROS convention is X is forward and Z is up. Due to this, when transforming from the camera coordinate frame to the world frame, the camera data first needs to be transformed with a rotation of -90 degrees around the x-axis and 90 degrees around the y-axis if you have a camera pointing forward on a robot. 
