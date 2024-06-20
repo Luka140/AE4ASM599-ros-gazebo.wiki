@@ -15,7 +15,7 @@ pointcloud_array = np.frombuffer(pointcloud.data, dtype=np.float32).reshape(N, D
 To see how a PointCloud2 message can be created in more detail, see `create_unstructured_pointcloud` in [utils.py](https://github.com/Luka140/AE4ASM599-ros-gazebo/blob/3d_reconstruction/src/image2map/image2map/utils.py).
 
 
-## Open3D
+## Packages for pointcloud manipulation
 [Open3D](https://www.open3d.org/) is a package available for Python that deals with 3D data manipulation. It has a [Pointcloud](https://www.open3d.org/docs/release/python_api/open3d.geometry.PointCloud.html) class, with methods for transformation, downsampling and more. 
 
 Another (more) popular library for this is [Point Cloud Library](https://pointclouds.org/), but it is mainly aimed at C++. There is a Python API available but it can be cumbersome to get working.
