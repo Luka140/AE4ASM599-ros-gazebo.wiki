@@ -32,7 +32,7 @@ When working with cameras and computer vision, the coordinate system used is typ
 In ROS2 it is generally recommended to use asynchronous service calls over synchronous service calls to avoid blocking a node. When you perform an asynchronous service call, the node requesting the service immediately continues running the code past this service call. Often you will want to work with data that is retrieved from this service call. If you try to access the results from the service before they are there, this will lead to errors. To remedy this, in the [ROS2 tutorial for services](https://docs.ros.org/en/humble/Tutorials/Beginner-Client-Libraries/Writing-A-Simple-Py-Service-And-Client.html) `rclpy.spin_until_future_complete` is used. This will 'pause' the code until the service has returned a result, similar to a synchronous service call. However, <u> you can not do this inside a callback function </u>. My initial attempts at using a service looked something like the following code, somewhat similarly to the tutorial:
 
 ```
-class KeyboardTriggeredClient(Node):
+class KeyboardTriggeredClient(rclpy.node.Node):
     def __init__(self):
         ...
         self.keyboard_listener = self.create_subscription(..., ...., self.callback)
@@ -72,7 +72,7 @@ This is because we are trying a "nested spin" which is not possible. Inside `mai
 This may seem like a niche example, but performing a service call from a callback is an often occurring problem. For example, if you want to request something from a service call at a regular interval, you may want to use a timer which then calls the service from the timer callback. 
 The way to do this instead is by using `add_done_callback(callback_function)`. The example below shows how the code would be modified using this function to work properly.
 ```
-class KeyboardTriggeredClient(Node):
+class KeyboardTriggeredClient(rclpy.node.Node):
     def __init__(self):
         ...
         self.keyboard_listener = self.create_subscription(..., ...., self.callback)
